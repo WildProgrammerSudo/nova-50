@@ -19,7 +19,7 @@
 | PyTorch model/config/parameter counter | Experimental implementation |
 | Training loop and checkpoint resume | Minimal implementation |
 | Tokenizer training | SentencePiece BPE utility |
-| OpenAI-compatible API | llama-cpp-python backend adapter |
+| OpenAI-compatible API | llama-cpp-python backend adapter (non-streaming tool calls in experimental format) |
 | Tool registry/schema validation | Implemented runtime foundation |
 | SQLite conversation memory | Implemented basic store |
 | Colab notebook | Starter notebook; not a completed training run |
