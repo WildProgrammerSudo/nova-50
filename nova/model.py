@@ -34,6 +34,7 @@ class Attention(nn.Module):
         self.head_dim = cfg.head_dim
         self.n_heads = cfg.num_attention_heads
         self.n_kv = cfg.num_kv_heads
+        self.rope_theta = cfg.rope_theta
         self.q_proj = nn.Linear(cfg.hidden_size, self.n_heads * self.head_dim, bias=False)
         self.k_proj = nn.Linear(cfg.hidden_size, self.n_kv * self.head_dim, bias=False)
         self.v_proj = nn.Linear(cfg.hidden_size, self.n_kv * self.head_dim, bias=False)
@@ -45,7 +46,7 @@ class Attention(nn.Module):
         k = self.k_proj(x).view(b, t, self.n_kv, self.head_dim).transpose(1, 2)
         v = self.v_proj(x).view(b, t, self.n_kv, self.head_dim).transpose(1, 2)
         pos = torch.arange(t, device=x.device)
-        q, k = apply_rope(q, k, pos, self.head_dim * 0 + 10000.0)
+        q, k = apply_rope(q, k, pos, self.rope_theta)
         repeat = self.n_heads // self.n_kv
         k = k.repeat_interleave(repeat, dim=1)
         v = v.repeat_interleave(repeat, dim=1)
