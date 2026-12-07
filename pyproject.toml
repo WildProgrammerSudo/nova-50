@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nova-50"
+version = "0.1.0"
+description = "Experimental Persian-English compact language model and OpenAI-compatible runtime"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = ["torch>=2.2", "pyyaml>=6.0", "fastapi>=0.110", "uvicorn[standard]>=0.27", "pydantic>=2.6"]
+
+[tool.setuptools.packages.find]
+include = ["nova*"]
