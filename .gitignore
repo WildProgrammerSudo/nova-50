@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+*.gguf
+*.safetensors
+*.pt
+*.pth
+checkpoints/
+models/
+artifacts/
+data/raw/
+data/processed/
+.ipynb_checkpoints/
