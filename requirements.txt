@@ -5,3 +5,4 @@ uvicorn[standard]>=0.27
 pydantic>=2.6
 sentencepiece>=0.2
 numpy>=1.26
+jsonschema>=4.21
