@@ -185,7 +185,7 @@ def main():
         if "torch_rng" in checkpoint:
             torch.set_rng_state(checkpoint["torch_rng"].cpu())
         if torch.cuda.is_available() and checkpoint.get("cuda_rng") is not None:
-            torch.cuda.set_rng_state_all(checkpoint["cuda_rng"])
+            torch.cuda.set_rng_state_all([state.cpu() for state in checkpoint["cuda_rng"]])
 
     output_dir = Path(args.output)
     output_dir.mkdir(parents=True, exist_ok=True)
