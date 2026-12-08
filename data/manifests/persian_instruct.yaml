@@ -1,0 +1,15 @@
+source:
+  name: Persian Instruct Dataset (Semi-Alpaca Instruction Tuning Dataset)
+  repository: https://github.com/mostafaamiri/Persian_instruct_dataset
+  upstream_file: persian_seed_tasks.jsonl
+  citation: "Amiri, Mostafa (2024). Semi-Alpaca Instruction Tuning Dataset (Persian). GitHub repository."
+  language: fa
+  approximate_examples: 4864
+  format: seed-task JSONL with instruction/input/output instances
+  intended_stage: supervised_fine_tuning
+  license: not_explicitly_specified_in_upstream_readme
+  permission_status: unresolved_verify_before_training_or_redistribution
+  notes:
+    - Persian-only; does not satisfy NOVA's Persian-English balance by itself.
+    - Inspect and filter low-quality, duplicated, malformed, unsafe, or domain-specific examples.
+    - Do not commit the downloaded raw or processed corpus to this repository without redistribution permission.
