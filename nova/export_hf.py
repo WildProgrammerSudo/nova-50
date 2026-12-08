@@ -88,6 +88,7 @@ def main():
         unk_token="<unk>",
         pad_token="<pad>",
         legacy=False,
+        add_bos_token=False,
     )
     if len(tokenizer) != config_data["vocab_size"]:
         raise ValueError(f"Tokenizer has {len(tokenizer)} tokens; config expects {config_data['vocab_size']}")
