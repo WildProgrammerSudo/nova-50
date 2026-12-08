@@ -2,7 +2,7 @@ import json
 import pytest
 import torch
 
-from nova.train import TextDataset, collate, build_scheduler
+from nova.train import TextDataset, collate, build_scheduler, sync_optimizer_lrs
 
 
 class FakeTokenizer:
@@ -44,3 +44,21 @@ def test_scheduler_warmup_and_decay():
         optimizer.step()
         scheduler.step()
         assert optimizer.param_groups[0]["lr"] == pytest.approx(expected)
+
+def test_resume_recomputes_lr_for_new_total_steps():
+    parameter = torch.nn.Parameter(torch.tensor(1.0))
+    optimizer = torch.optim.SGD([parameter], lr=0.1)
+    old_scheduler = build_scheduler(optimizer, total_steps=2, warmup_steps=0)
+    for _ in range(2):
+        optimizer.step()
+        old_scheduler.step()
+    old_optimizer_state = optimizer.state_dict()
+    old_scheduler_state = old_scheduler.state_dict()
+    assert optimizer.param_groups[0]["lr"] == pytest.approx(0.0)
+
+    new_optimizer = torch.optim.SGD([parameter], lr=0.1)
+    new_scheduler = build_scheduler(new_optimizer, total_steps=4, warmup_steps=0)
+    new_optimizer.load_state_dict(old_optimizer_state)
+    new_scheduler.load_state_dict(old_scheduler_state)
+    sync_optimizer_lrs(new_optimizer, new_scheduler)
+    assert new_optimizer.param_groups[0]["lr"] == pytest.approx(0.05)
