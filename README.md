@@ -20,7 +20,7 @@ The edge configuration is in `configs/edge.yaml`. Inspect its exact parameter co
 python -m nova.count_params --config configs/edge.yaml
 ```
 
-The design and release gates are documented in [docs/EDGE_DESIGN.md](docs/EDGE_DESIGN.md). Assistant-only SFT is implemented in `nova.sft` ([format and usage](docs/SFT.md)); a Llama-compatible HF exporter is available in `nova.export_hf` ([GGUF workflow](docs/EXPORT_GGUF.md)), held-out evaluation ([guide](docs/EVALUATION.md)), and CPU deployment ([guide](docs/DEPLOYMENT.md)). The profile is not yet a trained bilingual assistant and has not been benchmarked on reference hardware. Its smaller vocabulary is a compute/memory trade-off that must be validated on real Persian and English text.
+The design and release gates are documented in [docs/EDGE_DESIGN.md](docs/EDGE_DESIGN.md). Assistant-only SFT is implemented in `nova.sft` ([format and usage](docs/SFT.md)); a Llama-compatible HF exporter is available in `nova.export_hf` ([GGUF workflow](docs/EXPORT_GGUF.md)), held-out evaluation ([guide](docs/EVALUATION.md)), and CPU deployment ([guide](docs/DEPLOYMENT.md)), and optional teacher distillation ([guide](docs/DISTILLATION.md)). The profile is not yet a trained bilingual assistant and has not been benchmarked on reference hardware. Its smaller vocabulary is a compute/memory trade-off that must be validated on real Persian and English text.
 
 ## Current implementation status
 
