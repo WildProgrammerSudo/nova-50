@@ -12,7 +12,17 @@
 - OpenAI-style `/v1/chat/completions`, SSE streaming, JSON output and tool-call message format.
 - Runtime features (tool registry, schema validation and SQLite memory) remain separate from model weights.
 
-## NOVA Edge (experimental low-resource profile)\n\nThe edge configuration is in `configs/edge.yaml`. Inspect its exact parameter count with:\n\n```bash\npython -m nova.count_params --config configs/edge.yaml\n```\n\nThe design and release gates are documented in [docs/EDGE_DESIGN.md](docs/EDGE_DESIGN.md). Assistant-only SFT is implemented in `nova.sft` ([format and usage](docs/SFT.md)); a Llama-compatible HF exporter is available in `nova.export_hf` ([GGUF workflow](docs/EXPORT_GGUF.md)), held-out evaluation ([guide](docs/EVALUATION.md)), and CPU deployment ([guide](docs/DEPLOYMENT.md)). The profile is not yet a trained bilingual assistant and has not been benchmarked on reference hardware. Its smaller vocabulary is a compute/memory trade-off that must be validated on real Persian and English text.\n\n## Current implementation status
+## NOVA Edge (experimental low-resource profile)
+
+The edge configuration is in `configs/edge.yaml`. Inspect its exact parameter count with:
+
+```bash
+python -m nova.count_params --config configs/edge.yaml
+```
+
+The design and release gates are documented in [docs/EDGE_DESIGN.md](docs/EDGE_DESIGN.md). Assistant-only SFT is implemented in `nova.sft` ([format and usage](docs/SFT.md)); a Llama-compatible HF exporter is available in `nova.export_hf` ([GGUF workflow](docs/EXPORT_GGUF.md)), held-out evaluation ([guide](docs/EVALUATION.md)), and CPU deployment ([guide](docs/DEPLOYMENT.md)). The profile is not yet a trained bilingual assistant and has not been benchmarked on reference hardware. Its smaller vocabulary is a compute/memory trade-off that must be validated on real Persian and English text.
+
+## Current implementation status
 
 | Component | Status |
 |---|---|
@@ -22,8 +32,9 @@
 | OpenAI-compatible API | llama-cpp-python backend adapter (experimental tool-call format) |
 | Tool registry/schema validation | Implemented runtime foundation |
 | SQLite conversation memory | Implemented basic store |
-| Colab notebook | Ordered workflow: data → tokenizer → tests → training → resume |
-| Assistant-only SFT | Initial trainer supports `messages[]` with assistant-only loss masking; no validation/resume yet |\n| HF/GGUF export | Llama-compatible exporter and native-vs-HF parity checker added; conversion still requires validation |
+| Colab notebook | NOVA Edge workflow: bilingual data → tokenizer → pretraining → SFT → evaluation → live chat → export |
+| Assistant-only SFT | Initial trainer supports `messages[]` with assistant-only loss masking; no validation/resume yet |
+| HF/GGUF export | Llama-compatible exporter and native-vs-HF parity checker added; conversion still requires validation |
 | Quality and speed targets | Not yet benchmarked |
 
 ## Quick start (API)
@@ -37,7 +48,7 @@ pip install -r requirements.txt
 pip install llama-cpp-python
 ```
 
-Place a compatible GGUF model at `models/nova-50-q4_k_m.gguf` (or set `NOVA_MODEL_PATH`), then:
+Place a compatible GGUF model at `models/nova-edge-q4_0.gguf` (or set `NOVA_MODEL_PATH`), then:
 
 ```bash
 export NOVA_MODEL_PATH=models/nova-50-q4_k_m.gguf
@@ -53,6 +64,10 @@ curl http://localhost:8000/v1/chat/completions \
 ```
 
 If no GGUF file is configured, the server starts in unavailable-backend mode and returns HTTP 503 for generation rather than fabricating model output.
+
+## Colab end-to-end workflow
+
+Open [NOVA Edge Colab](https://colab.research.google.com/github/WildProgrammerSudo/nova-50/blob/edge-runtime-design/notebooks/NOVA_Edge_Colab.ipynb). It expects user-supplied, licensed bilingual pretraining text, assistant SFT JSONL and held-out evaluation JSONL. It is an experimental training workflow, not a pre-trained model download.
 
 ## Persian instruction dataset
 
