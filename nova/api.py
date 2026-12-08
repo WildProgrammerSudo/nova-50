@@ -234,10 +234,11 @@ def models():
 def chat(req: ChatRequest):
     validate_messages(req.messages)
     tools = normalize_tools(req.tools)
-    if not isinstance(req.tool_choice, dict) and req.tool_choice not in {"auto", "none", "required"}:
+    if not isinstance(req.tool_choice, (str, dict)) or (isinstance(req.tool_choice, str) and req.tool_choice not in {"auto", "none", "required"}):
         raise HTTPException(status_code=400, detail="tool_choice must be auto, none, required or a function selector")
     if isinstance(req.tool_choice, dict):
-        name = req.tool_choice.get("function", {}).get("name")
+        function_selector = req.tool_choice.get("function")
+        name = function_selector.get("name") if isinstance(function_selector, dict) else None
         if not name or name not in {tool["name"] for tool in tools}:
             raise HTTPException(status_code=400, detail="tool_choice references an unknown function")
     if req.response_format and req.response_format.get("type") not in {"json_object", "json_schema"}:
