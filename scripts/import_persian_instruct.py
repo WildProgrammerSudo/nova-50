@@ -33,7 +33,8 @@ def read_source(path):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--input", help="Optional local copy of persian_seed_tasks.jsonl")
-    p.add_argument("--output", default="data/processed/persian_instruct.jsonl")\n    p.add_argument("--text-output", default="data/processed/persian_instruct.txt")
+    p.add_argument("--output", default="data/processed/persian_instruct.jsonl")
+    p.add_argument("--text-output", default="data/processed/persian_instruct.txt")\n    p.add_argument("--text-output", default="data/processed/persian_instruct.txt")
     p.add_argument("--min-chars", type=int, default=2)
     args = p.parse_args()
     tasks = read_source(args.input)
@@ -69,6 +70,11 @@ def main():
     with out.open("w", encoding="utf-8") as f:
         for row in examples:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    text_out = Path(args.text_output)
+    text_out.parent.mkdir(parents=True, exist_ok=True)
+    with text_out.open("w", encoding="utf-8") as f:
+        for row in examples:
+            f.write(row["text"].replace("\n", " ") + "\n")
     print(json.dumps({"source": REPOSITORY, "task_groups": len(tasks),
                       "examples_written": len(examples), "dropped": dropped,
                       "output": str(out)}, ensure_ascii=False, indent=2))
