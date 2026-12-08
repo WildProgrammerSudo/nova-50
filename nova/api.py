@@ -9,7 +9,7 @@ import time
 import uuid
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Header, Depends
 from fastapi.responses import StreamingResponse
 from jsonschema import Draft202012Validator, ValidationError
 from pydantic import BaseModel, Field, ConfigDict
@@ -17,6 +17,32 @@ from pydantic import BaseModel, Field, ConfigDict
 app = FastAPI(title="NOVA Edge API", version="0.2.0")
 _model = None
 _model_error = None
+
+
+def require_api_key(authorization: str | None = Header(default=None)):
+    expected = os.getenv("NOVA_API_KEY")
+    if not expected:
+        if os.getenv("NOVA_ALLOW_UNAUTHENTICATED", "0") == "1":
+            return
+        raise HTTPException(
+            status_code=503,
+            detail="Set NOVA_API_KEY, or explicitly set NOVA_ALLOW_UNAUTHENTICATED=1 for a trusted local-only deployment",
+        )
+    if authorization != f"Bearer {expected}":
+        raise HTTPException(status_code=401, detail="invalid or missing bearer token")
+
+
+def ensure_context(llm, prompt, max_tokens):
+    context_size = int(os.getenv("NOVA_CONTEXT", "1024"))
+    try:
+        prompt_tokens = len(llm.tokenize(prompt.encode("utf-8"), add_bos=False))
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"prompt tokenization failed: {exc}") from exc
+    if prompt_tokens + max_tokens > context_size:
+        raise HTTPException(
+            status_code=400,
+            detail=f"prompt ({prompt_tokens} tokens) plus max_tokens ({max_tokens}) exceeds context ({context_size}); shorten history or max_tokens",
+        )
 
 
 def get_model():
@@ -231,7 +257,7 @@ def models():
 
 
 @app.post("/v1/chat/completions")
-def chat(req: ChatRequest):
+def chat(req: ChatRequest, _auth: None = Depends(require_api_key)):
     validate_messages(req.messages)
     tools = normalize_tools(req.tools)
     if not isinstance(req.tool_choice, (str, dict)) or (isinstance(req.tool_choice, str) and req.tool_choice not in {"auto", "none", "required"}):
@@ -322,7 +348,7 @@ def chat(req: ChatRequest):
 
 
 @app.post("/v1/completions")
-def completions(body: dict[str, Any]):
+def completions(body: dict[str, Any], _auth: None = Depends(require_api_key)):
     prompt = body.get("prompt", "")
     if not isinstance(prompt, str):
         raise HTTPException(status_code=400, detail="prompt must be a string")
@@ -334,6 +360,7 @@ def completions(body: dict[str, Any]):
     llm = get_model()
     if llm is None:
         raise HTTPException(status_code=503, detail={"error": "model_not_loaded", "message": _model_error})
+    ensure_context(llm, prompt, max_tokens)
     result = llm(prompt, max_tokens=max_tokens, temperature=temperature, top_p=top_p)
     return {
         "id": "cmpl-" + uuid.uuid4().hex[:16],
