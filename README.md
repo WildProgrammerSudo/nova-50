@@ -44,8 +44,7 @@ Python 3.10+ is recommended. For a CPU build, install the package dependencies:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-pip install llama-cpp-python
+pip install -r requirements-runtime.txt
 ```
 
 Place a compatible GGUF model at `models/nova-edge-q4_0.gguf` (or set `NOVA_MODEL_PATH`), then:
