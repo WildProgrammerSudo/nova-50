@@ -52,6 +52,7 @@ Place a compatible GGUF model at `models/nova-edge-q4_0.gguf` (or set `NOVA_MODE
 
 ```bash
 export NOVA_MODEL_PATH=models/nova-edge-q4_0.gguf
+export NOVA_API_KEY="replace-with-a-long-random-secret"
 uvicorn nova.api:app --host 0.0.0.0 --port 8000
 ```
 
