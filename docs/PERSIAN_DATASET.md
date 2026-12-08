@@ -1,6 +1,6 @@
 # Persian Instruct Dataset integration
 
-NOVA-50 imports the [Persian Instruct Dataset](https://github.com/mostafaamiri/Persian_instruct_dataset), described upstream as a University of Tehran NLP Lab semi-Alpaca Persian instruction-tuning collection. The upstream JSONL contains task groups with `instances` holding `instruction`, optional `input`, and `output` fields.
+NOVA-50 imports the [Persian Instruct Dataset](https://github.com/mostafaamiri/Persian_instruct_dataset), described upstream as a University of Tehran NLP Lab semi-Alpaca Persian instruction-tuning collection. The upstream JSONL contains task groups with a task-level `instruction` and an `instances` array; individual instances commonly hold `input` and `output`. The importer supports both task-level and instance-level instruction fields.
 
 ## Important license note
 
