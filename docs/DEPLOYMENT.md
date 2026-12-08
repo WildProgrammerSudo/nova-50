@@ -14,7 +14,7 @@ Only continue when the numerical parity check passes. Then convert and quantize 
 
 ## Run the OpenAI-compatible API
 
-Install a CPU build of `llama-cpp-python` compatible with the target OS/Python, then:
+Install the inference-only dependencies from `requirements-runtime.txt`. This intentionally excludes PyTorch, SentencePiece and training libraries to keep the serving environment small. Then:
 
 Linux/macOS:
 ```bash
