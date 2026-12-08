@@ -42,7 +42,7 @@ def test_tool_result_is_context_not_a_loss_target(tmp_path):
         '{"messages":[{"role":"user","content":"Calculate 1+1"},'
         '{"role":"assistant","content":"{\\\"name\\\":\\\"calculator\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"1+1\\\"}}"},'
         '{"role":"tool","content":"{\\\"result\\\":2}"},'
-        '{"role":"assistant","content":"The result is 2."}]}\\n',
+        '{"role":"assistant","content":"The result is 2."} ]}\n',
         encoding="utf-8",
     )
     tokenizer = FakeTokenizer()
