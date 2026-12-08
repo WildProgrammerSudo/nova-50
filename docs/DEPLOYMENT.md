@@ -21,6 +21,7 @@ Linux/macOS:
 export NOVA_MODEL_PATH=models/nova-edge-q4_0.gguf
 export NOVA_THREADS=1
 export NOVA_CONTEXT=1024
+export NOVA_API_KEY="replace-with-a-long-random-secret"
 uvicorn nova.api:app --host 127.0.0.1 --port 8000
 ```
 
@@ -29,8 +30,11 @@ Windows PowerShell:
 $env:NOVA_MODEL_PATH="models/nova-edge-q4_0.gguf"
 $env:NOVA_THREADS="1"
 $env:NOVA_CONTEXT="1024"
+$env:NOVA_API_KEY="replace-with-a-long-random-secret"
 python -m uvicorn nova.api:app --host 127.0.0.1 --port 8000
 ```
+
+Send the API key in the standard OpenAI Authorization header: `Authorization: Bearer $NOVA_API_KEY`. Generation endpoints require a key by default. For a trusted loopback-only development instance, you may explicitly set `NOVA_ALLOW_UNAUTHENTICATED=1`; never use that setting on a network-exposed service. Keep the key out of source control and logs.
 
 Health check:
 ```bash
