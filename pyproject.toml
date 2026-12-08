@@ -4,12 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nova-50"
-version = "0.1.0"
-description = "Experimental Persian-English compact language model and OpenAI-compatible runtime"
+version = "0.2.0"
+description = "Experimental Persian-English compact language model and CPU-first inference runtime"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
-dependencies = ["torch>=2.2", "pyyaml>=6.0", "fastapi>=0.110", "uvicorn[standard]>=0.27", "pydantic>=2.6"]
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "pydantic>=2.6",
+  "jsonschema>=4.21",
+]
+
+[project.optional-dependencies]
+train = ["torch>=2.2", "pyyaml>=6.0", "sentencepiece>=0.2", "numpy>=1.26"]
+export = ["torch>=2.2", "pyyaml>=6.0", "sentencepiece>=0.2", "transformers>=4.45", "safetensors>=0.4"]
+dev = ["pytest>=8.0", "httpx2>=1.0"]
 
 [tool.setuptools.packages.find]
 include = ["nova*"]
