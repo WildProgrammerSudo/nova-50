@@ -2,28 +2,50 @@
 
 **Fast Persian-English bilingual language model research project** with an OpenAI-compatible inference API and JSON-Schema tool-calling runtime.
 
-> Status: early implementation. The repository contains an experimental model definition, training utilities, API/runtime scaffolding and tests. **No trained checkpoint is included yet.** The 60 tokens/s target on a 2-core CPU is a benchmark goal, not a measured or guaranteed result.
+> Status: early implementation. The repository contains an experimental model definition, training utilities, API/runtime scaffolding and tests. **No trained checkpoint is included yet.** The new NOVA Edge profile is experimental. The 50 tokens/s target on a 2 GB CPU-only system is an acceptance goal, not a measured or guaranteed result.
 
 ## Design targets
 
 - Persian and English at equal priority; answer in the user's language and support code-switching.
-- Approximately 45M parameters, decoder-only Transformer, tied embeddings, RMSNorm, RoPE and SwiGLU.
+- Legacy research profile: approximately 45M parameters. New experimental edge profile: approximately 12.6M parameters, 8,192-token vocabulary, 1,024-token context, tied embeddings, RMSNorm, RoPE and SwiGLU.
 - CPU-first inference; GGUF/llama.cpp is the intended deployment path.
 - OpenAI-style `/v1/chat/completions`, SSE streaming, JSON output and tool-call message format.
 - Runtime features (tool registry, schema validation and SQLite memory) remain separate from model weights.
+
+## Bundled bilingual starter dataset
+
+The repository includes a small, original synthetic starter dataset under [`data/`](data/):
+
+- [`bilingual_corpus.txt`](data/bilingual_corpus.txt) — 83 one-line Persian and English samples for tokenizer training and language-model pretraining.
+- [`sft_train.jsonl`](data/sft_train.jsonl) — 44 chat examples using `messages[]` with system, user, and assistant roles.
+- [`sft_eval.jsonl`](data/sft_eval.jsonl) — 31 held-out examples; do not use them for training or distillation.
+- [`DATA_LICENSE.md`](data/DATA_LICENSE.md) — provenance and CC0 1.0 dedication for these authored files only.
+
+The Colab notebook reads these files directly from the selected repository branch; no manual upload is needed. This is a **small bootstrap dataset**, not enough by itself to establish strong bilingual fluency or production quality. Expand it with reviewed, diverse, licensed material before serious training. The dataset license does not automatically cover external datasets, teacher models, distilled outputs, or model weights.
+
+## NOVA Edge (experimental low-resource profile)
+
+The edge configuration is in `configs/edge.yaml`. Inspect its exact parameter count with:
+
+```bash
+python -m nova.count_params --config configs/edge.yaml
+```
+
+The design and release gates are documented in [docs/EDGE_DESIGN.md](docs/EDGE_DESIGN.md). Assistant-only SFT is implemented in `nova.sft` ([format and usage](docs/SFT.md)); a Llama-compatible HF exporter is available in `nova.export_hf` ([GGUF workflow](docs/EXPORT_GGUF.md)), held-out evaluation ([guide](docs/EVALUATION.md)), and CPU deployment ([guide](docs/DEPLOYMENT.md)), and optional teacher distillation ([guide](docs/DISTILLATION.md)). The profile is not yet a trained bilingual assistant and has not been benchmarked on reference hardware. Its smaller vocabulary is a compute/memory trade-off that must be validated on real Persian and English text.
 
 ## Current implementation status
 
 | Component | Status |
 |---|---|
 | PyTorch model/config/parameter counter | Experimental implementation |
-| Training loop and checkpoint resume | Baseline causal-LM trainer with warmup/decay, gradient accumulation, validation and atomic checkpoints |
+| Training loop and checkpoint resume | Baseline causal-LM trainer with warmup/decay, gradient accumulation and atomic checkpoints; no validation loop yet |
 | Tokenizer training | SentencePiece BPE utility with small-corpus vocabulary fallback |
 | OpenAI-compatible API | llama-cpp-python backend adapter (experimental tool-call format) |
 | Tool registry/schema validation | Implemented runtime foundation |
 | SQLite conversation memory | Implemented basic store |
-| Colab notebook | Ordered workflow: data → tokenizer → tests → training → resume |
-| GGUF export | Requires llama.cpp conversion tooling |
+| Colab notebook | NOVA Edge workflow: bilingual data → tokenizer → pretraining → SFT → evaluation → live chat → export |
+| Assistant-only SFT | Initial trainer supports `messages[]` with assistant-only loss masking; no validation/resume yet |
+| HF/GGUF export | Llama-compatible exporter and native-vs-HF parity checker added; conversion still requires validation |
 | Quality and speed targets | Not yet benchmarked |
 
 ## Quick start (API)
@@ -33,14 +55,14 @@ Python 3.10+ is recommended. For a CPU build, install the package dependencies:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-pip install llama-cpp-python
+pip install -r requirements-runtime.txt
 ```
 
-Place a compatible GGUF model at `models/nova-50-q4_k_m.gguf` (or set `NOVA_MODEL_PATH`), then:
+Place a compatible GGUF model at `models/nova-edge-q4_0.gguf` (or set `NOVA_MODEL_PATH`), then:
 
 ```bash
-export NOVA_MODEL_PATH=models/nova-50-q4_k_m.gguf
+export NOVA_MODEL_PATH=models/nova-edge-q4_0.gguf
+export NOVA_API_KEY="replace-with-a-long-random-secret"
 uvicorn nova.api:app --host 0.0.0.0 --port 8000
 ```
 
@@ -49,10 +71,15 @@ Check `GET /health`, list models with `GET /v1/models`, and send an OpenAI-compa
 ```bash
 curl http://localhost:8000/v1/chat/completions \
   -H 'Content-Type: application/json' \
-  -d '{"model":"nova-50","messages":[{"role":"user","content":"سلام! خودت را معرفی کن."}]}'
+  -H "Authorization: Bearer $NOVA_API_KEY" \
+  -d '{"model":"nova-edge","messages":[{"role":"user","content":"سلام! خودت را معرفی کن."}]}'
 ```
 
 If no GGUF file is configured, the server starts in unavailable-backend mode and returns HTTP 503 for generation rather than fabricating model output.
+
+## Colab end-to-end workflow
+
+Open [NOVA Edge Colab](https://colab.research.google.com/github/WildProgrammerSudo/nova-50/blob/edge-runtime-design/notebooks/NOVA_Edge_Colab.ipynb). It expects user-supplied, licensed bilingual pretraining text, assistant SFT JSONL and held-out evaluation JSONL. It is an experimental training workflow, not a pre-trained model download.
 
 ## Persian instruction dataset
 
@@ -61,12 +88,13 @@ NOVA-50 includes an importer for the [Persian Instruct Dataset](https://github.c
 Download and normalize it (raw data stays outside Git):
 
 ```bash
-python scripts/import_persian_instruct.py
+python scripts/import_persian_instruct.py --messages-output data/processed/persian_instruct_sft.jsonl
 ```
 
 This creates:
 - `data/processed/persian_instruct.jsonl` for model training;
-- `data/processed/persian_instruct.txt` for tokenizer training.
+- `data/processed/persian_instruct.txt` for tokenizer training;
+- `data/processed/persian_instruct_sft.jsonl` for assistant-only SFT.
 
 ## Train a tokenizer
 

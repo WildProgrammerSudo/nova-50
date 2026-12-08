@@ -39,6 +39,7 @@ def main():
     parser.add_argument("--input", help="Optional local copy of persian_seed_tasks.jsonl")
     parser.add_argument("--output", default="data/processed/persian_instruct.jsonl")
     parser.add_argument("--text-output", default="data/processed/persian_instruct.txt")
+    parser.add_argument("--messages-output", help="Optional assistant-only SFT JSONL output")
     parser.add_argument("--min-chars", type=int, default=2)
     args = parser.parse_args()
 
@@ -90,6 +91,8 @@ def main():
             seen.add(key)
             examples.append({
                 "text": text,
+                "prompt": prompt,
+                "answer": answer,
                 "source": "Persian_instruct_dataset",
                 "task_id": task.get("id"),
                 "task_name": task.get("name"),
@@ -113,6 +116,21 @@ def main():
         for example in examples:
             handle.write(example["text"].replace("\n", " ") + "\n")
 
+    messages_path = None
+    if args.messages_output:
+        messages_path = Path(args.messages_output)
+        messages_path.parent.mkdir(parents=True, exist_ok=True)
+        with messages_path.open("w", encoding="utf-8") as handle:
+            for example in examples:
+                handle.write(json.dumps({
+                    "messages": [
+                        {"role": "user", "content": example["prompt"]},
+                        {"role": "assistant", "content": example["answer"]},
+                    ],
+                    "source": example["source"],
+                    "task_id": example["task_id"],
+                }, ensure_ascii=False) + "\n")
+
     print(json.dumps({
         "source": REPOSITORY,
         "task_groups": len(tasks),
@@ -120,6 +138,7 @@ def main():
         "dropped": dropped,
         "jsonl_output": str(output_path),
         "text_output": str(text_path),
+        "messages_output": str(messages_path) if messages_path else None,
     }, ensure_ascii=False, indent=2))
 
 
