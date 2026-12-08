@@ -77,12 +77,13 @@ NOVA-50 includes an importer for the [Persian Instruct Dataset](https://github.c
 Download and normalize it (raw data stays outside Git):
 
 ```bash
-python scripts/import_persian_instruct.py
+python scripts/import_persian_instruct.py --messages-output data/processed/persian_instruct_sft.jsonl
 ```
 
 This creates:
 - `data/processed/persian_instruct.jsonl` for model training;
-- `data/processed/persian_instruct.txt` for tokenizer training.
+- `data/processed/persian_instruct.txt` for tokenizer training;
+- `data/processed/persian_instruct_sft.jsonl` for assistant-only SFT.
 
 ## Train a tokenizer
 
