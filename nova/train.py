@@ -38,7 +38,8 @@ def main():
     p.add_argument("--steps",type=int,default=1000)
     p.add_argument("--resume")
     p.add_argument("--batch-size",type=int,default=2)
-    p.add_argument("--lr",type=float,default=3e-4)\n    p.add_argument("--warmup-steps",type=int,default=100)
+    p.add_argument("--lr",type=float,default=3e-4)
+    p.add_argument("--warmup-steps",type=int,default=100)
     args=p.parse_args()
     import sentencepiece as spm
     cfg=ModelConfig.from_yaml(args.config); tok=spm.SentencePieceProcessor(model_file=args.tokenizer)
@@ -49,7 +50,8 @@ def main():
     step=0
     if args.resume:
         ckpt=torch.load(args.resume,map_location=device,weights_only=False)
-        model.load_state_dict(ckpt["model"]); opt.load_state_dict(ckpt["optimizer"]); step=ckpt["step"]\n        if "scheduler" in ckpt: scheduler.load_state_dict(ckpt["scheduler"])
+        model.load_state_dict(ckpt["model"]); opt.load_state_dict(ckpt["optimizer"]); step=ckpt["step"]
+        if "scheduler" in ckpt: scheduler.load_state_dict(ckpt["scheduler"])
         if "python_rng" in ckpt: random.setstate(ckpt["python_rng"])
         if "torch_rng" in ckpt: torch.set_rng_state(ckpt["torch_rng"])
         if torch.cuda.is_available() and ckpt.get("cuda_rng"): torch.cuda.set_rng_state_all(ckpt["cuda_rng"])
