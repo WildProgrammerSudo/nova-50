@@ -1,0 +1,28 @@
+# Copy this file for each dataset used by NOVA training.
+dataset:
+  name: ""
+  canonical_url: ""
+  revision_or_commit: ""
+  acquired_at_utc: ""
+  license_spdx: ""
+  license_url: ""
+  permission_notes: ""
+  commercial_use_allowed: false
+  modification_allowed: false
+  redistribution_allowed: false
+  language:
+    persian_percent: 0
+    english_percent: 0
+    other_percent: 0
+  splits:
+    train_examples: 0
+    validation_examples: 0
+    test_examples: 0
+  preprocessing:
+    deduplication: ""
+    filtering: ""
+    normalization: ""
+    pii_review: ""
+  attribution_requirements: ""
+  deletion_or_opt_out_requirements: ""
+  notes: ""
