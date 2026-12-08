@@ -27,7 +27,7 @@ def main():
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--revision", default=None, help="Pinned teacher revision/commit")
     args = parser.parse_args()
-    if args.max_new_tokens < 1 or args.limit < 0 or not 0 < args.top_p <= 1:
+    if args.max_new_tokens < 1 or args.limit < 0 or args.temperature < 0 or not 0 < args.top_p <= 1:
         parser.error("invalid generation limits")
 
     source = Path(args.input)
@@ -56,7 +56,7 @@ def main():
             row = json.loads(line)
             if isinstance(row.get("messages"), list):
                 messages = row["messages"]
-                if not messages or any(m.get("role") not in {"system", "user"} for m in messages):
+                if not messages or any(not isinstance(m, dict) or m.get("role") not in {"system", "user"} or not isinstance(m.get("content"), str) or not m["content"].strip() for m in messages):
                     raise ValueError(f"{source}:{line_no} messages must contain only system/user prompts")
             elif isinstance(row.get("prompt"), str) and row["prompt"].strip():
                 messages = [{"role": "user", "content": row["prompt"]}]
