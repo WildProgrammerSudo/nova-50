@@ -279,6 +279,7 @@ def chat(req: ChatRequest, _auth: None = Depends(require_api_key)):
         raise HTTPException(status_code=503, detail={"error": "model_not_loaded", "message": _model_error})
 
     prompt = make_prompt(req.messages, tools, req.tool_choice, req.response_format)
+    ensure_context(llm, prompt, req.max_tokens)
     stop = ["\nUser:", "\nSystem:", "\nTool:"]
     completion_id = "chatcmpl-" + uuid.uuid4().hex[:16]
     created = int(time.time())
