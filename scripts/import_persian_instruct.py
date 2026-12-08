@@ -122,12 +122,12 @@ def main():
             for example in examples:
                 handle.write(json.dumps({
                     "messages": [
-                        {"role": "user", "content": example["text"].split("\\nAssistant: ", 1)[0].removeprefix("User: ")},
-                        {"role": "assistant", "content": example["text"].split("\\nAssistant: ", 1)[1]},
+                        {"role": "user", "content": example["text"].split("\nAssistant: ", 1)[0].removeprefix("User: ")},
+                        {"role": "assistant", "content": example["text"].split("\nAssistant: ", 1)[1]},
                     ],
                     "source": example["source"],
                     "task_id": example["task_id"],
-                }, ensure_ascii=False) + "\\n")
+                }, ensure_ascii=False) + "\n")
 
     print(json.dumps({
         "source": REPOSITORY,
