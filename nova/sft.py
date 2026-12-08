@@ -72,8 +72,8 @@ class ConversationDataset(Dataset):
                 raise ValueError(f"{source}:{line_no} messages[{index}] must be an object")
             role = message.get("role")
             content = message.get("content")
-            if role not in {"system", "user", "assistant"}:
-                raise ValueError(f"{source}:{line_no} messages[{index}].role must be system, user or assistant")
+            if role not in {"system", "user", "assistant", "tool"}:
+                raise ValueError(f"{source}:{line_no} messages[{index}].role must be system, user, assistant or tool")
             if not isinstance(content, str) or not content.strip():
                 raise ValueError(f"{source}:{line_no} messages[{index}].content must be a non-empty string")
             header = tokenizer.encode(f"{role.capitalize()}: ", out_type=int)
