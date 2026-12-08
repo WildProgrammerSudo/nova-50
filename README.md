@@ -51,7 +51,7 @@ pip install llama-cpp-python
 Place a compatible GGUF model at `models/nova-edge-q4_0.gguf` (or set `NOVA_MODEL_PATH`), then:
 
 ```bash
-export NOVA_MODEL_PATH=models/nova-50-q4_k_m.gguf
+export NOVA_MODEL_PATH=models/nova-edge-q4_0.gguf
 uvicorn nova.api:app --host 0.0.0.0 --port 8000
 ```
 
@@ -60,7 +60,7 @@ Check `GET /health`, list models with `GET /v1/models`, and send an OpenAI-compa
 ```bash
 curl http://localhost:8000/v1/chat/completions \
   -H 'Content-Type: application/json' \
-  -d '{"model":"nova-50","messages":[{"role":"user","content":"سلام! خودت را معرفی کن."}]}'
+  -d '{"model":"nova-edge","messages":[{"role":"user","content":"سلام! خودت را معرفی کن."}]}'
 ```
 
 If no GGUF file is configured, the server starts in unavailable-backend mode and returns HTTP 503 for generation rather than fabricating model output.
