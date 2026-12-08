@@ -12,7 +12,7 @@
 - OpenAI-style `/v1/chat/completions`, SSE streaming, JSON output and tool-call message format.
 - Runtime features (tool registry, schema validation and SQLite memory) remain separate from model weights.
 
-## NOVA Edge (experimental low-resource profile)\n\nThe edge configuration is in `configs/edge.yaml`. Inspect its exact parameter count with:\n\n```bash\npython -m nova.count_params --config configs/edge.yaml\n```\n\nThe design and release gates are documented in [docs/EDGE_DESIGN.md](docs/EDGE_DESIGN.md). Assistant-only SFT is implemented in `nova.sft` ([format and usage](docs/SFT.md)); a Llama-compatible HF exporter is available in `nova.export_hf` ([GGUF workflow](docs/EXPORT_GGUF.md)). The profile is not yet a trained bilingual assistant and has not been benchmarked on reference hardware. Its smaller vocabulary is a compute/memory trade-off that must be validated on real Persian and English text.\n\n## Current implementation status
+## NOVA Edge (experimental low-resource profile)\n\nThe edge configuration is in `configs/edge.yaml`. Inspect its exact parameter count with:\n\n```bash\npython -m nova.count_params --config configs/edge.yaml\n```\n\nThe design and release gates are documented in [docs/EDGE_DESIGN.md](docs/EDGE_DESIGN.md). Assistant-only SFT is implemented in `nova.sft` ([format and usage](docs/SFT.md)); a Llama-compatible HF exporter is available in `nova.export_hf` ([GGUF workflow](docs/EXPORT_GGUF.md)), held-out evaluation ([guide](docs/EVALUATION.md)), and CPU deployment ([guide](docs/DEPLOYMENT.md)). The profile is not yet a trained bilingual assistant and has not been benchmarked on reference hardware. Its smaller vocabulary is a compute/memory trade-off that must be validated on real Persian and English text.\n\n## Current implementation status
 
 | Component | Status |
 |---|---|
@@ -23,7 +23,7 @@
 | Tool registry/schema validation | Implemented runtime foundation |
 | SQLite conversation memory | Implemented basic store |
 | Colab notebook | Ordered workflow: data → tokenizer → tests → training → resume |
-| Assistant-only SFT | Initial trainer supports `messages[]` with assistant-only loss masking; no validation/resume yet |\n| HF/GGUF export | Llama-compatible exporter added; conversion and numerical parity still require validation |
+| Assistant-only SFT | Initial trainer supports `messages[]` with assistant-only loss masking; no validation/resume yet |\n| HF/GGUF export | Llama-compatible exporter and native-vs-HF parity checker added; conversion still requires validation |
 | Quality and speed targets | Not yet benchmarked |
 
 ## Quick start (API)
