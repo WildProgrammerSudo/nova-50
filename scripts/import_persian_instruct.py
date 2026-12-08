@@ -91,6 +91,8 @@ def main():
             seen.add(key)
             examples.append({
                 "text": text,
+                "prompt": prompt,
+                "answer": answer,
                 "source": "Persian_instruct_dataset",
                 "task_id": task.get("id"),
                 "task_name": task.get("name"),
@@ -122,8 +124,8 @@ def main():
             for example in examples:
                 handle.write(json.dumps({
                     "messages": [
-                        {"role": "user", "content": example["text"].split("\nAssistant: ", 1)[0].removeprefix("User: ")},
-                        {"role": "assistant", "content": example["text"].split("\nAssistant: ", 1)[1]},
+                        {"role": "user", "content": example["prompt"]},
+                        {"role": "assistant", "content": example["answer"]},
                     ],
                     "source": example["source"],
                     "task_id": example["task_id"],
