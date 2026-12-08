@@ -33,7 +33,7 @@ def read_source(path):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--input", help="Optional local copy of persian_seed_tasks.jsonl")
-    p.add_argument("--output", default="data/processed/persian_instruct.jsonl")
+    p.add_argument("--output", default="data/processed/persian_instruct.jsonl")\n    p.add_argument("--text-output", default="data/processed/persian_instruct.txt")
     p.add_argument("--min-chars", type=int, default=2)
     args = p.parse_args()
     tasks = read_source(args.input)
