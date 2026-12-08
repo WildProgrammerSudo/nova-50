@@ -2,17 +2,17 @@
 
 **Fast Persian-English bilingual language model research project** with an OpenAI-compatible inference API and JSON-Schema tool-calling runtime.
 
-> Status: early implementation. The repository contains an experimental model definition, training utilities, API/runtime scaffolding and tests. **No trained checkpoint is included yet.** The 60 tokens/s target on a 2-core CPU is a benchmark goal, not a measured or guaranteed result.
+> Status: early implementation. The repository contains an experimental model definition, training utilities, API/runtime scaffolding and tests. **No trained checkpoint is included yet.** The new NOVA Edge profile is experimental. The 50 tokens/s target on a 2 GB CPU-only system is an acceptance goal, not a measured or guaranteed result.
 
 ## Design targets
 
 - Persian and English at equal priority; answer in the user's language and support code-switching.
-- Approximately 45M parameters, decoder-only Transformer, tied embeddings, RMSNorm, RoPE and SwiGLU.
+- Legacy research profile: approximately 45M parameters. New experimental edge profile: approximately 12.6M parameters, 8,192-token vocabulary, 1,024-token context, tied embeddings, RMSNorm, RoPE and SwiGLU.
 - CPU-first inference; GGUF/llama.cpp is the intended deployment path.
 - OpenAI-style `/v1/chat/completions`, SSE streaming, JSON output and tool-call message format.
 - Runtime features (tool registry, schema validation and SQLite memory) remain separate from model weights.
 
-## Current implementation status
+## NOVA Edge (experimental low-resource profile)\n\nThe edge configuration is in `configs/edge.yaml`. Inspect its exact parameter count with:\n\n```bash\npython -m nova.count_params --config configs/edge.yaml\n```\n\nThe design and release gates are documented in [docs/EDGE_DESIGN.md](docs/EDGE_DESIGN.md). The profile is not yet a trained bilingual assistant and has not been benchmarked on reference hardware. Its smaller vocabulary is a compute/memory trade-off that must be validated on real Persian and English text.\n\n## Current implementation status
 
 | Component | Status |
 |---|---|
