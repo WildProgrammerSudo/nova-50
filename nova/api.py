@@ -234,7 +234,7 @@ def models():
 def chat(req: ChatRequest):
     validate_messages(req.messages)
     tools = normalize_tools(req.tools)
-    if req.tool_choice not in {"auto", "none", "required"} and not isinstance(req.tool_choice, dict):
+    if not isinstance(req.tool_choice, dict) and req.tool_choice not in {"auto", "none", "required"}:
         raise HTTPException(status_code=400, detail="tool_choice must be auto, none, required or a function selector")
     if isinstance(req.tool_choice, dict):
         name = req.tool_choice.get("function", {}).get("name")
