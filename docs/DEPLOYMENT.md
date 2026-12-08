@@ -62,3 +62,14 @@ Measure on the actual target machine with one inference thread, 1,024 context, Q
 - Persian/English human evaluation and tool-call correctness.
 
 The target is at least 50 decode tokens/second on the named reference system. It is not a universal guarantee. If it misses the target, report the measured speed and optimize the next build; do not relabel prompt throughput as decode throughput.
+
+
+## Reproducible benchmark command
+
+On the reference system, run the same quantized artifact at least five times after warm-up:
+
+```bash
+python scripts/benchmark.py --model models/nova-edge-q4_0.gguf --threads 1 --context 1024 --tokens 128 --warmup 2 --runs 5
+```
+
+The script measures prompt prefill and decode separately. Report the median decode tokens/second; do not use prompt-processing speed or combined wall-clock throughput as the 50-token acceptance result. It also reports process peak RSS, but whole-system memory must be recorded separately.
