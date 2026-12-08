@@ -1,0 +1,83 @@
+زبان فارسی با خط راست‌به‌چپ نوشته می‌شود، اما اعداد و نشانه‌های لاتین ممکن است جهت نمایش متن را تغییر دهند. نرم‌افزارهای چندزبانه باید ترتیب منطقی نویسه‌ها را حفظ کنند.
+یک پاسخ مفید ابتدا اصل موضوع را روشن می‌کند، سپس دلیل یا مراحل لازم را توضیح می‌دهد. اگر اطلاعات کافی نیست، دستیار باید محدودیت دانسته‌هایش را صریح بیان کند.
+در برنامه‌نویسی، نام‌گذاری روشن، توابع کوچک و آزمون‌های مستقل نگهداری نرم‌افزار را آسان‌تر می‌کنند. هر تابع بهتر است یک مسئولیت مشخص داشته باشد.
+برای بررسی یک مسئله، ابتدا ورودی‌ها و خروجی‌های مورد انتظار را تعریف کنید. سپس حالت‌های عادی، مرزی و خطا را جداگانه آزمایش کنید.
+مدل زبانی از الگوهای آماری در داده‌های آموزشی یاد می‌گیرد. کیفیت، تنوع، توازن و مجوز داده‌ها بر نتیجه آموزش اثر می‌گذارند.
+داده ارزیابی باید از داده آموزش جدا باشد. اگر نمونه‌های ارزیابی در آموزش دیده شوند، سنجش توانایی تعمیم مدل قابل اعتماد نخواهد بود.
+توکن‌ساز متن را به واحدهایی تبدیل می‌کند که مدل می‌تواند پردازش کند. اندازه واژگان، کیفیت متن و روش نرمال‌سازی بر قطعه‌بندی اثر دارند.
+در فارسی، نیم‌فاصله برای ساخت واژه‌هایی مانند «می‌روم» و «کتاب‌ها» کاربرد دارد. یکسان‌سازی فاصله‌ها باید با دقت انجام شود تا معنای متن تغییر نکند.
+امنیت یک API فقط به احراز هویت محدود نیست. اعتبارسنجی ورودی، محدودسازی اندازه درخواست، مدیریت خطا و ثبت رخدادها نیز اهمیت دارند.
+در طراحی سامانه، وابستگی‌ها را تا حد ممکن کم نگه دارید. اجزای مستقل را می‌توان جداگانه آزمود، به‌روزرسانی کرد و در صورت نیاز جایگزین نمود.
+پیش از انتشار یک مجموعه داده، منشأ هر بخش، مجوز استفاده، شرایط بازتوزیع و محدودیت‌های مشتق‌سازی را ثبت کنید.
+متن خصوصی، اطلاعات هویتی، رمز عبور، کلید API و مکاتبات محرمانه نباید بدون مجوز و مبنای قانونی وارد مجموعه آموزشی شوند.
+برای سنجش سرعت تولید متن، زمان پیش‌پردازش ورودی را از زمان تولید توکن‌های خروجی جدا کنید. میانگین و میانه چند اجرای گرم‌شده را گزارش کنید.
+مصرف حافظه مدل تنها به تعداد پارامترها وابسته نیست. حافظه فعال‌سازی، بافرها، کش توجه، کتابخانه‌ها و سیستم‌عامل نیز سهم دارند.
+کوانتایزیشن با کاهش دقت نمایش وزن‌ها می‌تواند اندازه مدل و مصرف حافظه را کم کند. کیفیت خروجی باید پس از هر سطح کوانتایزیشن دوباره ارزیابی شود.
+در شبکه، پهنای باند ظرفیت انتقال داده در واحد زمان است و تأخیر مدت لازم برای رسیدن داده را نشان می‌دهد. این دو معیار یکسان نیستند.
+در یک اتصال TCP، داده‌ها به صورت جریان مرتب و قابل اعتماد منتقل می‌شوند. برنامه باید مرز پیام‌ها را در لایه کاربرد مشخص کند.
+پروتکل HTTP روش‌هایی مانند GET برای دریافت و POST برای ارسال داده تعریف می‌کند. کد وضعیت پاسخ باید نتیجه درخواست را به روشنی نشان دهد.
+در پایتون، مدیریت منابع با context manager باعث می‌شود فایل‌ها و اتصال‌ها حتی هنگام رخ دادن خطا به‌درستی بسته شوند.
+یک آزمون واحد رفتار کوچک‌ترین بخش قابل سنجش برنامه را بررسی می‌کند. آزمون یکپارچه تعامل چند بخش را در کنار هم می‌سنجد.
+اگر یک عملیات ممکن است شکست بخورد، خطا را پنهان نکنید. پیام خطا باید برای عیب‌یابی کافی باشد و در عین حال اطلاعات محرمانه را افشا نکند.
+در پایگاه داده، تراکنش مجموعه‌ای از عملیات است که باید با قواعد اتمی بودن، سازگاری، جداسازی و ماندگاری اجرا شود.
+SQLite برای برنامه‌های سبک و محلی گزینه‌ای مناسب است. برای بار هم‌زمان سنگین یا چند میزبان نویسنده، معماری پایگاه داده باید دوباره بررسی شود.
+در یادگیری ماشین، بیش‌برازش زمانی رخ می‌دهد که مدل داده آموزش را خوب به خاطر می‌سپارد اما روی نمونه‌های تازه عملکرد ضعیفی دارد.
+تنظیم نرخ یادگیری، اندازه دسته و تعداد گام‌ها باید با مشاهده منحنی آموزش و ارزیابی انجام شود، نه فقط با انتخاب اعداد بزرگ.
+گرادیان انفجاری می‌تواند آموزش را ناپایدار کند. نرمال‌سازی و محدودسازی اندازه گرادیان از روش‌های کنترل این مشکل هستند.
+در مدل‌های زبانی، ماسک توجه تعیین می‌کند هر موقعیت به کدام توکن‌ها دسترسی داشته باشد. مدل خودرگرسیو نباید از توکن‌های آینده استفاده کند.
+پاسخ کوتاه همیشه پاسخ بهتر نیست؛ پاسخ باید به اندازه‌ای جزئیات داشته باشد که مسئله کاربر را حل کند، بدون توضیح‌های نامرتبط.
+اگر پرسش مبهم است و پاسخ به یک جزئیات وابسته است، یک سؤال روشن‌کننده و مشخص بپرسید. چندین سؤال غیرضروری روند گفتگو را کند می‌کند.
+در ترجمه، معنا و لحن باید حفظ شود. ترجمه واژه‌به‌واژه ممکن است اصطلاح‌ها و ساختار طبیعی زبان مقصد را خراب کند.
+برای نوشتن ایمیل حرفه‌ای، هدف پیام را در آغاز مشخص کنید، اطلاعات لازم را منظم بیاورید و درخواست یا اقدام بعدی را روشن بیان کنید.
+تفکر انتقادی یعنی ادعا را از شواهد جدا کنیم، فرض‌ها را آشکار سازیم و احتمال خطا یا توضیح جایگزین را در نظر بگیریم.
+در تحلیل داده، داده‌های گمشده، مقادیر پرت و سوگیری نمونه‌گیری باید پیش از نتیجه‌گیری بررسی شوند.
+نمودار مناسب باید نوع داده و پرسش تحلیلی را منعکس کند. نمودار میله‌ای برای مقایسه دسته‌ها و نمودار خطی برای تغییرات زمانی کاربرد دارد.
+در طراحی رابط کاربری، بازخورد فوری، کنتراست مناسب، متن خوانا و دسترس‌پذیری برای کاربران مختلف اهمیت دارد.
+پشتیبان‌گیری زمانی مفید است که بازیابی آن نیز آزمایش شده باشد. نسخه پشتیبان رمزگذاری‌شده و خارج از دستگاه اصلی ریسک را کاهش می‌دهد.
+کلیدهای محرمانه را در کد منبع قرار ندهید. از متغیرهای محیطی یا سامانه مدیریت اسرار استفاده کنید و دسترسی را به حداقل لازم محدود سازید.
+برای مقایسه دو الگوریتم، داده ورودی و شرایط آزمایش باید یکسان باشند. نتیجه یک اجرای منفرد ممکن است گمراه‌کننده باشد.
+خطایابی مؤثر از بازتولیدپذیری شروع می‌شود: نسخه نرم‌افزار، تنظیمات، ورودی و مراحل رخداد را ثبت کنید.
+در یک سامانه چندزبانه، آزمون‌ها باید متن فارسی، انگلیسی، ترکیبی، نشانه‌گذاری، اعداد و رشته‌های دارای نیم‌فاصله را پوشش دهند.
+Reliable software is built from small components with clear responsibilities. Each component should expose a stable interface and have observable behavior.
+A useful language model evaluation set must contain examples that were not used during training. Otherwise, the score may measure memorization rather than generalization.
+Tokenization maps text into discrete units. Vocabulary size, normalization rules, and training text all influence how efficiently a tokenizer represents a language.
+Persian text requires careful Unicode handling. Arabic and Persian forms of visually similar letters should be normalized consistently without destroying meaningful distinctions.
+Good documentation explains the purpose, prerequisites, configuration, common failures, and verification steps of a system.
+An API should validate incoming data before processing it. Clear error responses help clients recover while avoiding disclosure of secrets or internal stack traces.
+Authentication identifies a caller, while authorization determines what that caller is allowed to do. A secure service needs both concepts where appropriate.
+Rate limiting protects a service from accidental overload and abusive traffic. Limits should be observable and should return a predictable response.
+Streaming responses can reduce perceived latency because clients receive partial output before generation is complete. The protocol must define how completion and errors are signaled.
+JSON is a text format for structured data. A robust application validates both its syntax and its expected schema.
+Python context managers provide reliable cleanup for resources such as files, locks, and database connections, including when an exception occurs.
+Unit tests verify isolated behavior. Integration tests verify that multiple components work together through their real interfaces.
+Reproducible machine learning experiments record the dataset version, tokenizer, model configuration, random seed, software versions, and training parameters.
+Training loss alone does not establish that a conversational model is useful. Human review and task-based evaluation are necessary.
+Quantization reduces the precision used to represent model weights. It can reduce memory use, but quality and speed depend on the model and hardware.
+Memory usage includes model weights, runtime buffers, attention cache, temporary tensors, and the operating system. A parameter count is not a complete memory estimate.
+Measure prompt processing and token generation separately. Warm up the runtime and report multiple runs rather than a single timing.
+TCP provides an ordered byte stream, not application-level messages. Applications must define framing so that message boundaries are unambiguous.
+HTTP status codes communicate the result of a request. Clients should handle success, validation errors, authentication failures, and server errors distinctly.
+A database transaction groups operations into a unit of work. Atomicity and consistency help prevent partially applied updates.
+SQLite is convenient for embedded applications and modest workloads. Concurrent write requirements should be evaluated before selecting it for a server.
+Overfitting occurs when a model performs well on training examples but fails to generalize to unseen data. A held-out validation set helps detect it.
+Learning rate, batch size, and training duration should be selected using measured validation behavior rather than intuition alone.
+Gradient clipping limits unusually large gradients and can improve training stability in some neural network configurations.
+Causal attention prevents an autoregressive language model from using future tokens when predicting the next token.
+A clear answer starts with the result, gives the necessary reasoning, and states uncertainty when evidence is incomplete.
+When a request is ambiguous, ask one focused clarification if the missing detail materially changes the answer.
+Translation should preserve meaning, register, and intent. Literal word substitution often produces unnatural or misleading text.
+Critical thinking separates claims from evidence, makes assumptions explicit, and considers plausible alternative explanations.
+Data analysis should examine missing values, outliers, sampling bias, and measurement quality before drawing conclusions.
+Backups should be tested by restoring them. An untested backup may not be usable when it is needed.
+Secrets should not be committed to source control. Use environment variables or a dedicated secret manager and rotate exposed credentials.
+A benchmark is meaningful only when the hardware, software versions, input sizes, warm-up policy, and measurement method are documented.
+Multilingual testing should include mixed scripts, punctuation, numerals, whitespace, and Unicode normalization edge cases.
+Open-source licensing is a set of permissions and obligations. The license of source code does not automatically grant rights to every dataset used with it.
+Generated or distilled training examples can inherit restrictions from their source material. Review the teacher model license, input data rights, and output terms before redistribution.
+Privacy-preserving data preparation removes personal identifiers and excludes confidential records unless a valid legal basis and permission exist.
+An efficient CPU inference runtime benefits from quantized weights, optimized kernels, limited thread contention, and a context size appropriate to the workload.
+Function calling is a structured interface: the model proposes a tool name and arguments, while the application validates and decides whether to execute the operation.
+Tool arguments should be checked against a schema. Never treat model-generated text as trusted code or execute it without authorization.
+Good error handling preserves diagnostic context for operators while returning safe, concise messages to users.
+Concurrency controls are important when a single model instance serves multiple requests and its runtime is not safe for simultaneous generation.
+An evaluation report should include representative successes and failures, not only a single aggregate score.
