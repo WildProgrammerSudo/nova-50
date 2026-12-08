@@ -10,7 +10,7 @@ The upstream README provides a citation but does not state an explicit dataset l
 
 ```bash
 pip install -r requirements.txt
-python scripts/import_persian_instruct.py --output data/processed/persian_instruct.jsonl --text-output data/processed/persian_instruct.txt
+python scripts/import_persian_instruct.py --output data/processed/persian_instruct.jsonl --text-output data/processed/persian_instruct.txt --messages-output data/processed/persian_instruct_sft.jsonl
 ```
 
 You can also pass a previously downloaded `persian_seed_tasks.jsonl` using `--input`. The importer flattens task instances into NOVA's `{"text": "..."}` JSONL format, combining instruction, optional extra input, and target answer. It also writes a plain-text file for SentencePiece tokenizer training. It removes exact duplicates and reports kept/dropped counts.
