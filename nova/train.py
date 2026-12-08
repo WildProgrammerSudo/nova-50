@@ -87,6 +87,19 @@ def build_scheduler(optimizer, total_steps, warmup_steps):
     return torch.optim.lr_scheduler.LambdaLR(optimizer, scale)
 
 
+def sync_optimizer_lrs(optimizer, scheduler):
+    """Recompute the current LR from the active schedule after checkpoint restore.
+
+    This matters when resuming a checkpoint with a different total-step target:
+    the saved optimizer LR may be zero (the old run's final step), while the
+    new schedule expects a non-zero LR at the restored step.
+    """
+    for index, group in enumerate(optimizer.param_groups):
+        lr_function = scheduler.lr_lambdas[index]
+        if lr_function is not None:
+            group["lr"] = scheduler.base_lrs[index] * lr_function(scheduler.last_epoch)
+
+
 def save_checkpoint(path, payload):
     """Write checkpoints atomically so an interrupted save does not corrupt them."""
     path = Path(path)
@@ -166,6 +179,7 @@ def main():
         step = int(checkpoint.get("step", 0))
         if "scheduler" in checkpoint:
             scheduler.load_state_dict(checkpoint["scheduler"])
+        sync_optimizer_lrs(optimizer, scheduler)
         if "python_rng" in checkpoint:
             random.setstate(checkpoint["python_rng"])
         if "torch_rng" in checkpoint:
