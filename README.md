@@ -12,6 +12,17 @@
 - OpenAI-style `/v1/chat/completions`, SSE streaming, JSON output and tool-call message format.
 - Runtime features (tool registry, schema validation and SQLite memory) remain separate from model weights.
 
+## Bundled bilingual starter dataset
+
+The repository includes a small, original synthetic starter dataset under [`data/`](data/):
+
+- [`bilingual_corpus.txt`](data/bilingual_corpus.txt) — 83 one-line Persian and English samples for tokenizer training and language-model pretraining.
+- [`sft_train.jsonl`](data/sft_train.jsonl) — 44 chat examples using `messages[]` with system, user, and assistant roles.
+- [`sft_eval.jsonl`](data/sft_eval.jsonl) — 31 held-out examples; do not use them for training or distillation.
+- [`DATA_LICENSE.md`](data/DATA_LICENSE.md) — provenance and CC0 1.0 dedication for these authored files only.
+
+The Colab notebook reads these files directly from the selected repository branch; no manual upload is needed. This is a **small bootstrap dataset**, not enough by itself to establish strong bilingual fluency or production quality. Expand it with reviewed, diverse, licensed material before serious training. The dataset license does not automatically cover external datasets, teacher models, distilled outputs, or model weights.
+
 ## NOVA Edge (experimental low-resource profile)
 
 The edge configuration is in `configs/edge.yaml`. Inspect its exact parameter count with:
