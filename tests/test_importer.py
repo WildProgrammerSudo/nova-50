@@ -41,7 +41,7 @@ def test_importer_can_emit_messages_for_assistant_sft(tmp_path):
         json.dumps({
             "instruction": "به فارسی توضیح بده",
             "instances": [{"input": "شب چیست؟", "output": "بخشی از شبانه‌روز است."}],
-        }, ensure_ascii=False) + "\\n",
+        }, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     subprocess.run([
