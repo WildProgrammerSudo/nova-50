@@ -60,6 +60,7 @@ Check `GET /health`, list models with `GET /v1/models`, and send an OpenAI-compa
 ```bash
 curl http://localhost:8000/v1/chat/completions \
   -H 'Content-Type: application/json' \
+  -H "Authorization: Bearer $NOVA_API_KEY" \
   -d '{"model":"nova-edge","messages":[{"role":"user","content":"سلام! خودت را معرفی کن."}]}'
 ```
 
