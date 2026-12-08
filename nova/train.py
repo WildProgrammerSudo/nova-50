@@ -47,6 +47,15 @@ def main():
     loader=DataLoader(ds,batch_size=args.batch_size,shuffle=True,collate_fn=collate)
     device="cuda" if torch.cuda.is_available() else "cpu"
     model=NOVA50(cfg).to(device); opt=torch.optim.AdamW(model.parameters(),lr=args.lr)
+    # Linear warmup followed by linear decay. Define before resume so its
+    # state can be restored safely from a checkpoint.
+    warmup_steps=max(0,min(args.warmup_steps,args.steps))
+    def lr_lambda(current_step):
+        if warmup_steps and current_step < warmup_steps:
+            return float(current_step + 1) / float(warmup_steps)
+        decay_steps=max(1,args.steps-warmup_steps)
+        return max(0.0,float(args.steps-current_step)/float(decay_steps))
+    scheduler=torch.optim.lr_scheduler.LambdaLR(opt,lr_lambda)
     step=0
     if args.resume:
         ckpt=torch.load(args.resume,map_location=device,weights_only=False)
