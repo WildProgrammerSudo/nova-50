@@ -54,7 +54,19 @@ curl http://localhost:8000/v1/chat/completions \
 
 If no GGUF file is configured, the server starts in unavailable-backend mode and returns HTTP 503 for generation rather than fabricating model output.
 
-## Persian instruction dataset\n\nNOVA-50 includes an importer for the [Persian Instruct Dataset](https://github.com/mostafaamiri/Persian_instruct_dataset). It is used for Persian SFT, not as the only pretraining source. The upstream repository does not specify an explicit dataset license in its README; verify permission before training or redistributing derived weights. See [docs/PERSIAN_DATASET.md](docs/PERSIAN_DATASET.md).\n\nDownload and normalize it (raw data stays outside Git):\n\n```bash\npython scripts/import_persian_instruct.py\n```\n\nThis creates `data/processed/persian_instruct.jsonl` for training and `data/processed/persian_instruct.txt` for tokenizer training.\n\n## Train a tokenizer
+## Persian instruction dataset
+
+NOVA-50 includes an importer for the [Persian Instruct Dataset](https://github.com/mostafaamiri/Persian_instruct_dataset). It is used for Persian SFT, not as the only pretraining source. The upstream repository does not specify an explicit dataset license in its README; verify permission before training or redistributing derived weights. See [docs/PERSIAN_DATASET.md](docs/PERSIAN_DATASET.md).
+
+Download and normalize it (raw data stays outside Git):
+
+```bash
+python scripts/import_persian_instruct.py
+```
+
+This creates `data/processed/persian_instruct.jsonl` for training and `data/processed/persian_instruct.txt` for tokenizer training.
+
+## Train a tokenizer
 
 Prepare a UTF-8 text file with one training sample per line. Only use data you have the right to use.
 
