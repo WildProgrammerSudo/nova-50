@@ -132,6 +132,7 @@ def main():
     parser.add_argument("--data", required=True, help="JSONL with messages[] or legacy text")
     parser.add_argument("--tokenizer", required=True)
     parser.add_argument("--output", default="checkpoints/nova-edge-sft")
+    parser.add_argument("--init-checkpoint", help="Optional pretrained NOVA checkpoint; loads model weights only")
     parser.add_argument("--steps", type=int, default=1000)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--lr", type=float, default=1e-4)
@@ -162,6 +163,16 @@ def main():
                         collate_fn=lambda rows: collate(rows, pad_id))
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = NOVA50(cfg).to(device)
+    if args.init_checkpoint:
+        initial = Path(args.init_checkpoint)
+        if not initial.is_file():
+            raise FileNotFoundError(f"Initial checkpoint not found: {initial}")
+        payload = torch.load(initial, map_location=device, weights_only=False)
+        saved_cfg = payload.get("model_config")
+        if saved_cfg is not None and saved_cfg != vars(cfg):
+            raise ValueError("Initial checkpoint model_config does not match the selected config")
+        model.load_state_dict(payload["model"])
+        print(f"Initialized model weights from {initial}", flush=True)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
     model.train()
     step = 0
