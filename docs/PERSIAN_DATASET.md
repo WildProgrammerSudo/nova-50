@@ -10,14 +10,20 @@ The upstream README provides a citation but does not state an explicit dataset l
 
 ```bash
 pip install -r requirements.txt
-python scripts/import_persian_instruct.py --output data/processed/persian_instruct.jsonl
+python scripts/import_persian_instruct.py --output data/processed/persian_instruct.jsonl --text-output data/processed/persian_instruct.txt
 ```
 
-You can also pass a previously downloaded `persian_seed_tasks.jsonl` using `--input`. The importer flattens task instances into NOVA's `{"text": "..."}` JSONL format, combining instruction, optional extra input, and target answer. It removes exact duplicates and reports kept/dropped counts.
+You can also pass a previously downloaded `persian_seed_tasks.jsonl` using `--input`. The importer flattens task instances into NOVA's `{"text": "..."}` JSONL format, combining instruction, optional extra input, and target answer. It also writes a plain-text file for SentencePiece tokenizer training. It removes exact duplicates and reports kept/dropped counts.
 
 ## Training use
 
 This is Persian instruction data for the SFT stage, not a general pretraining corpus and not an English dataset. Mix it with a similarly curated English instruction set and a separate tool-calling dataset. Keep a held-out validation/test split; do not evaluate on examples seen during training. Review sample quality before large runs.
+
+Train the tokenizer on the generated Persian text (for the final bilingual tokenizer, concatenate a licensed English corpus too):
+
+```bash
+python scripts/train_tokenizer.py --input data/processed/persian_instruct.txt --prefix artifacts/nova_tokenizer --vocab-size 32000
+```
 
 Example smoke run after tokenizer creation:
 
