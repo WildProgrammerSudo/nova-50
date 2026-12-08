@@ -17,12 +17,12 @@
 | Component | Status |
 |---|---|
 | PyTorch model/config/parameter counter | Experimental implementation |
-| Training loop and checkpoint resume | Minimal implementation |
-| Tokenizer training | SentencePiece BPE utility |
-| OpenAI-compatible API | llama-cpp-python backend adapter (non-streaming tool calls in experimental format) |
+| Training loop and checkpoint resume | Baseline causal-LM trainer with warmup/decay, gradient accumulation, validation and atomic checkpoints |
+| Tokenizer training | SentencePiece BPE utility with small-corpus vocabulary fallback |
+| OpenAI-compatible API | llama-cpp-python backend adapter (experimental tool-call format) |
 | Tool registry/schema validation | Implemented runtime foundation |
 | SQLite conversation memory | Implemented basic store |
-| Colab notebook | Starter notebook; not a completed training run |
+| Colab notebook | Ordered workflow: data → tokenizer → tests → training → resume |
 | GGUF export | Requires llama.cpp conversion tooling |
 | Quality and speed targets | Not yet benchmarked |
 
@@ -64,17 +64,22 @@ Download and normalize it (raw data stays outside Git):
 python scripts/import_persian_instruct.py
 ```
 
-This creates `data/processed/persian_instruct.jsonl` for training and `data/processed/persian_instruct.txt` for tokenizer training.
+This creates:
+- `data/processed/persian_instruct.jsonl` for model training;
+- `data/processed/persian_instruct.txt` for tokenizer training.
 
 ## Train a tokenizer
 
-Prepare a UTF-8 text file with one training sample per line. Only use data you have the right to use.
+Prepare a UTF-8 text file with one training sample per line. Only use data you have the right to use. For the final bilingual tokenizer, combine appropriately balanced Persian and English corpora.
 
 ```bash
-python scripts/train_tokenizer.py --input data/processed/persian_instruct.txt --prefix artifacts/nova_tokenizer --vocab-size 32000
+python scripts/train_tokenizer.py \
+  --input data/processed/persian_instruct.txt \
+  --prefix artifacts/nova_tokenizer \
+  --vocab-size 32000
 ```
 
-The tokenizer utility requires SentencePiece. Review the vocabulary and inspect Persian/English fertility (tokens per word) before training the model.
+The tokenizer utility checks that the input exists and is non-empty. It uses `hard_vocab_limit=False`, so a small corpus can produce fewer than the requested 32,000 pieces rather than failing.
 
 ## Model configuration and parameter count
 
@@ -82,26 +87,42 @@ The tokenizer utility requires SentencePiece. Review the vocabulary and inspect 
 python -m nova.count_params --config configs/model.yaml
 ```
 
-The initial configuration is designed to land near 45M parameters with a 32K vocabulary and tied token embeddings. Treat the printed count as authoritative if the config changes.
+Treat the printed count as authoritative if the config changes.
 
 ## Training
 
-The initial trainer is a research baseline, not a complete large-scale pretraining system. It supports causal language-model loss, gradient accumulation, periodic checkpoints and resume. Supply a JSONL file containing a `text` field per line:
+The trainer expects JSONL with one object per line and a non-empty `text` field. The Persian importer creates a compatible file. Run:
 
 ```bash
 python -m nova.train \
   --config configs/model.yaml \
-  --data data/train.jsonl \
+  --data data/processed/persian_instruct.jsonl \
   --tokenizer artifacts/nova_tokenizer.model \
   --output checkpoints/nova-50 \
-  --steps 1000
+  --steps 20 \
+  --batch-size 1 \
+  --warmup-steps 2
 ```
 
-Checkpoint files include model, optimizer, scheduler, step and RNG state. Start with a tiny dataset to verify the pipeline before any expensive run.
+The example is a short smoke test, not meaningful model training. The trainer supports gradient accumulation, linear learning-rate warmup/decay, input validation, periodic/final atomic checkpoints, optimizer/scheduler state and RNG state. A final checkpoint is saved as `checkpoints/nova-50/last.pt`.
+
+Resume to a total optimizer step target (not an additional-step count):
+
+```bash
+python -m nova.train \
+  --config configs/model.yaml \
+  --data data/processed/persian_instruct.jsonl \
+  --tokenizer artifacts/nova_tokenizer.model \
+  --output checkpoints/nova-50 \
+  --resume checkpoints/nova-50/last.pt \
+  --steps 100
+```
+
+Run tests with `pip install -r requirements-dev.txt && pytest -q`.
 
 ### Google Colab
 
-Open `notebooks/NOVA_50_Colab.ipynb` in Google Colab. The notebook installs dependencies, checks runtime hardware, explains data preparation and runs a small smoke-test. It does not download proprietary datasets or claim that a trained NOVA checkpoint already exists.
+Open `notebooks/NOVA_50_Colab.ipynb` in Google Colab. The notebook updates/clones the repository, prepares or validates the data paths, trains the tokenizer before the model, runs tests, executes a smoke training run, verifies the checkpoint and documents how to resume. It does not claim that a trained NOVA checkpoint already exists.
 
 ## Tool calling
 
@@ -129,7 +150,7 @@ No speed or quality claim should be published until reproducible measurements ex
 - `nova/tools/`: tool registry and schema validation
 - `nova/memory/`: SQLite conversation memory
 - `configs/`: model and training settings
-- `notebooks/`: Colab starter notebook
+- `notebooks/`: Colab workflow
 - `docs/`: data and API notes
 
 ## License
